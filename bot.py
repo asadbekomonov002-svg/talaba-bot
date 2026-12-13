@@ -143,8 +143,9 @@ async def health(_: web.Request) -> web.Response:
 
 def create_app() -> web.Application:
     logging.basicConfig(level=logging.INFO)
-    token = os.environ["BOT_TOKEN"]
-    os.environ["GEMINI_API_KEY"]  # kalit yo'q bo'lsa, darhol xato bersin
+    # nusxalashda qo'shilib qolgan bo'sh joy va qo'shtirnoqlarni olib tashlaymiz
+    token = os.environ["BOT_TOKEN"].strip(" \t\r\n\"'")
+    os.environ["GEMINI_API_KEY"] = os.environ["GEMINI_API_KEY"].strip(" \t\r\n\"'")
     base_url = os.getenv("WEBHOOK_URL") or os.environ["RENDER_EXTERNAL_URL"]
     secret = hashlib.sha256(token.encode()).hexdigest()
 
